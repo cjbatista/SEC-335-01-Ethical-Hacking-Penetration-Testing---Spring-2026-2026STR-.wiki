@@ -65,16 +65,12 @@
 # Port Scanner Script
 # Usage: ./port_scanner.sh &lt;hostfile&gt; &lt;portfile&gt;
 #!/bin/bash
-
 hostfile=$1
 portfile=$2
-
 echo "host,port,status"
-
 for host in $(cat "$hostfile"); do
     for port in $(cat "$portfile"); do
         timeout 0.1 bash -c "echo >/dev/tcp/$host/$port" 2>/dev/null
-
         if [ $? -eq 0 ]; then
             echo "$host,$port,OPEN"
         else
@@ -82,7 +78,6 @@ for host in $(cat "$hostfile"); do
         fi
     done
 done
-
 
 echo "Scan complete. Results saved to $outfile"
 </code></pre>
