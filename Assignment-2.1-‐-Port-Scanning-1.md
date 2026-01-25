@@ -64,42 +64,25 @@
 <pre><code class="language-bash">#!/bin/bash
 # Port Scanner Script
 # Usage: ./port_scanner.sh &lt;hostfile&gt; &lt;portfile&gt;
+#!/bin/bash
 
-if [ $# -ne 2 ]; then
-    echo "Usage: $0 &lt;hostfile&gt; &lt;portfile&gt;"
-    exit 1
-fi
+hostfile=$1
+portfile=$2
 
-hostfile="$1"
-portfile="$2"
+echo "host,port,status"
 
-if [ ! -f "$hostfile" ]; then
-    echo "Error: Host file '$hostfile' not found."
-    exit 2
-fi
+for host in $(cat "$hostfile"); do
+    for port in $(cat "$portfile"); do
+        timeout 0.1 bash -c "echo >/dev/tcp/$host/$port" 2>/dev/null
 
-if [ ! -f "$portfile" ]; then
-    echo "Error: Port file '$portfile' not found."
-    exit 3
-fi
-
-timestamp=$(date +"%Y%m%d_%H%M%S")
-outfile="scan_results_$timestamp.csv"
-
-echo "host,port,status" &gt; "$outfile"
-
-while read -r host; do
-    [ -z "$host" ] &amp;&amp; continue
-    while read -r port; do
-        [ -z "$port" ] &amp;&amp; continue
-        timeout 0.1 bash -c "echo &gt;/dev/tcp/$host/$port" 2&gt;/dev/null
         if [ $? -eq 0 ]; then
-            echo "$host,$port,OPEN" | tee -a "$outfile"
+            echo "$host,$port,OPEN"
         else
-            echo "$host,$port,CLOSED" &gt;&gt; "$outfile"
+            echo "$host,$port,CLOSED"
         fi
-    done &lt; "$portfile"
-done &lt; "$hostfile"
+    done
+done
+
 
 echo "Scan complete. Results saved to $outfile"
 </code></pre>
