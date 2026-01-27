@@ -1,5 +1,3 @@
-make it so i can copy this into my wiki please6:45 PM# Nmap Scanning Reference Guide
-
 ## Table of Contents
 1. Basic Scanning
 2. Port Specification
